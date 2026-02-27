@@ -1,0 +1,36 @@
+<?php
+
+return [
+    '裝試機汰改日誌' => 'Log Pemasangan, Uji Coba, dan Penggantian Mesin',
+    '您沒有權限填寫日誌' => 'Anda tidak memiliki izin untuk mengisi log',
+    '提交' => 'Kirim',
+    '作業者' => 'Operator',
+    '部門' => 'Departemen',
+    '地區' => 'Wilayah',
+    '填寫日期' => 'Tanggal Pengisian',
+    '申報日期' => 'Tanggal Pelaporan',
+    '自主檢查' => 'Pemeriksaan Mandiri',
+    '安全帶掛勾-正確' => 'Pengait Sabuk Pengaman - Benar',
+    '安全帽配戴-正確' => 'Pemakaian Helm - Benar',
+    '電源開關-正確' => 'Saklar Daya - Benar',
+    '日誌明細' => 'Rincian Log',
+    '類別' => 'Kategori',
+    '作番號' => 'Nomor Proyek', //電梯編號
+    '標準工時' => 'Jam Kerja Standar',
+    '階段' => 'Tahapan',
+    '工時' => 'Jam Kerja',
+    '完成' => 'Selesai',
+    '已完成' => 'Sudah Selesai',
+    '流程處理' => 'Proses Alur',
+    '安裝' => 'Pemasangan',
+    '試車' => 'Uji Coba',
+    'A' => 'A. Persiapan Pekerjaan & Penentuan Titik Tengah [10%]',
+    'B' => 'B. Pemasangan & Penyesuaian REL (Kabina, Counterweight) [40%]',
+    'C' => 'C. Pemasangan Pintu Masuk & Keluar [20%]',
+    'D' => 'D. Pemasangan Ruang Mesin [10%]',
+    'E' => 'E. Kabina & Instalasi Kabel [10%]',
+    'F' => 'F. Pemeriksaan QC & Perbaikan Kekurangan [10%]',
+    'L' => 'L. Uji Coba Operasi & Penyesuaian [90%]',
+    'M' => 'M. Pemeriksaan QC & Perbaikan Kekurangan [10%]',
+    'O' => 'O. Lewat waktu [0%]'
+];

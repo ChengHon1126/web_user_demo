@@ -1,0 +1,1 @@
+<div x-ref="tableNum" class="table-num">共0筆</div>

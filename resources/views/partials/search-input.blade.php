@@ -1,0 +1,1 @@
+<input x-ref="search" type="text" class="search input" placeholder="搜尋">
