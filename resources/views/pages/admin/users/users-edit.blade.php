@@ -8,27 +8,82 @@
         <h3 x-ref="title" class="text-lg pb-1">{{ $isEdit ? '編輯帳號' : '新增帳號' }}</h3>
     </div>
     <div class="modal-body">
-        <dl class="text-sm space-y-1 mb-2">
-            <div class="flex items-center">
-                <dt class="text-[#777] text-xs">帳號(工號)：</dt>
-                <dd><span>{{ $data?->person_name }}({{ $data?->person_id }})</span></dd>
-            </div>
-            <div class="flex items-center">
-                <dt class="text-[#777] text-xs">信箱：</dt>
-                <dd><span>{{ $data?->email ?? '' }}</span></dd>
-            </div>
-            <div class="flex items-center">
-                <dt class="text-[#777] text-xs">T8建立人員(時間)：</dt>
-                <dd><span>{{ $data?->created_by ?: '無記錄' }}({{ $data?->created_at ? date('Y-m-d H:i', strtotime($data?->created_at)) : '無記錄' }})</span>
-                </dd>
-            </div>
-            <div class="flex items-center">
-                <dt class="text-[#777] text-xs">T8最後更新人員(時間)：</dt>
-                <dd><span>{{ $data?->updated_by ?: '無記錄' }}({{ $data?->updated_at ? date('Y-m-d H:i', strtotime($data?->updated_at)) : '無記錄' }})</span>
-                </dd>
-            </div>
-        </dl>
         <fieldset class="fieldset">
+            <div class="grid grid-cols-3 gap-2">
+                <div>
+                    <label class="label">帳號(工號)<sapn class='text-red-500'>*</sapn></label>
+                    <input type="text" name="account_id" class="input w-full" placeholder="請輸入工號"
+                        value="{{ $user?->account_id ?? '' }}" required disabled />
+                </div>
+                <div>
+                    <label class="label">姓名<sapn class='text-red-500'>*</sapn></label>
+                    <input type="text" name="name" class="input w-full" placeholder="請輸入姓名"
+                        value="{{ $user?->name ?? '' }}" required />
+                </div>
+                <div>
+                    <label class="label">信箱<sapn class='text-red-500'>*</sapn></label>
+                    <input type="text" name="email" class="input w-full" placeholder="請輸入信箱"
+                        value="{{ $user?->email ?? '' }}" required />
+                </div>
+                <div>
+                    <label class="label">部門<sapn class='text-red-500'>*</sapn></label>
+                    <select name="dept_id" class="tomselect" required>
+                        <option value=""></option>
+                        @foreach ($depart as $dept_id => $dept_name)
+                            <option value="{{ $dept_id }}" @if ($isEdit && $dept_id == $data->dept_id) selected @endif>
+                                {{ $dept_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="label">職稱<sapn class='text-red-500'>*</sapn></label>
+                    <select name="post_id" class="tomselect" required>
+                        <option value=""></option>
+                        @foreach ($post as $post_id => $post_name)
+                            <option value="{{ $post_id }}" @if ($isEdit && $post_id == $data->post_id) selected @endif>
+                                {{ $post_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="label">電話<sapn class='text-red-500'>*</sapn></label>
+                    <input type="text" name="phone" class="input w-full" placeholder="請輸入電話" required
+                        x-model="{{ $data?->phone ?? '' }}" />
+                </div>
+                <div>
+                    <label class="label">到職日期
+                        <sapn class='text-red-500'>*</sapn>
+                    </label>
+                    {{-- <input type="date" name="induction_date" x-model="{{ $data?->induction_date ?? '' }}"
+                        class="input w-full" required /> --}}
+
+                    <input type="date" name="induction_date" value="{{ $data?->induction_date ?? '' }}"
+                        class="input w-full" required />
+                </div>
+                <div>
+                    <label class="label">出生日期</label>
+                    <input type="date" name="birthday" class="input w-full"
+                        x-model="{{ $data?->birthday ?? '' }}" />
+                </div>
+                <div>
+                    <label class="label">性別</label>
+                    <select name="sex" class="tomselect">
+                        <option value=""></option>
+                        <option value="0" @if ($isEdit && $data->sex == 0) selected @endif>男</option>
+                        <option value="1" @if ($isEdit && $data->sex == 1) selected @endif>女</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="label">婚姻狀況</label>
+                    <select name="married_status" class="tomselect">
+                        <option value=""></option>
+                        <option value="0">未婚</option>
+                        <option value="1">已婚</option>
+                    </select>
+                </div>
+            </div>
             <div>
                 <label class="label">角色權限</label>
                 <select name="roles[]" class="tomselect" multiple>
@@ -74,7 +129,7 @@
             <div>
                 <label class="label">離職日期</label>
                 <input type="date" name="dimission_date" class="input w-full"
-                    value="{{ $isEdit ? $dimission_date : '' }}" />
+                    value="{{ $isEdit ? $data->dimission_date : '' }}" />
             </div>
             <div class="flex flex-wrap items-center mt-1 mb-1 gap-x-4 gap-y-2">
                 <label class="checkbox-wrapper">
@@ -100,7 +155,8 @@
             </div>
             <div>
                 <label class="label">{{ $isEdit ? '更改密碼' : '設定密碼' }}</label>
-                <input type="text" name="password" class="input w-full" placeholder="{{ $isEdit ? '不更改則留空白' : '' }}"
+                <input type="text" name="password" class="input w-full"
+                    placeholder="{{ $isEdit ? '不更改則留空白' : '' }}"
                     value="{{ $isEdit ? '' : preg_replace('/[.\-]/', '', explode('@', $data->email)[0] ?? '') }}"
                     {{ $isEdit ? '' : 'required' }} />
             </div>

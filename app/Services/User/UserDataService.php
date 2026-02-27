@@ -59,6 +59,7 @@ class UserDataService
             ->leftJoin('area as f', 'f.area_no', '=', 'e.area_no')
             ->leftJoin('t8_person as g', 'g.person_id', '=', 'a.updated_by')
             ->orderBy('a.person_id', 'asc')
+            ->whereNull('a.deleted_at')
             ->groupBy('a.person_id')
             ->get();
     }

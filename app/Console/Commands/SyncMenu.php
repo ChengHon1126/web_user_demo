@@ -78,7 +78,7 @@ class SyncMenu extends Command
         $this->addSubMenus($subMenus, 1, [
             [1001, '✅選單管理', 'menu', 'M0468'],
             [1002, '✅帳號管理', 'users', 'M0468'],
-            [1007, '✅職務代理管理', 'delegates', 'M0482'],
+            // [1007, '✅職務代理管理', 'delegates', 'M0482'],
             [1003, '✅角色管理', 'roles', 'M0468'],
             [1004, '✅部門管理', 'dept', 'M0468'],
         ]);

@@ -132,18 +132,21 @@ class UsersController extends Controller implements HasMiddleware
 
         $user = User::where('account_id', $id)->firstOrFail();
         $data['user'] = $user;
+        $data['depart'] = DB::table('t8_department')->pluck('dept_name', 'dept_id')->toArray();
+        $data['post'] = DB::table('t8_post')->pluck('post_name', 'post_id')->toArray();
         $data['userRoles'] = $user->getRoleNames()->toArray();
         $data['userAreas'] = DB::table('users_area')->where('account_id', $id)->pluck('area_no')->toArray();
+        // $data['induction_date'] = $data['data']->induction_date ? date('Y-m-d', strtotime($data['data']->induction_date)) : '';
+        // $data['dimission_date'] = $data['data']->dimission_date ? date('Y-m-d', strtotime($data['data']->dimission_date)) : '';
         $data['isEdit'] = true;
         $data['account_id'] = $id;
-        $data['dimission_date'] = $data['data']->dimission_date ? date('Y-m-d', strtotime($data['data']->dimission_date)) : '';
         $data['name'] = $data['data']->person_name ?? $user->name;
         $data['created_by'] = $data['data']->created_by ?? '';
         $data['created_at'] = $data['data']->created_at ?? '';
         $data['updated_by'] = $data['data']->updated_by ?? '';
         $data['updated_at'] = $data['data']->updated_at ?? '';
 
-        // ddd($data['data']);
+        // ddd($data['data']->induction_date);
         return view('pages.admin.users.users-edit', $data);
     }
 
@@ -151,6 +154,7 @@ class UsersController extends Controller implements HasMiddleware
     public function update(Request $request, $id)
     {
         try {
+            // ddd($request->all());
             $user = User::where('account_id', $id)->firstOrFail();
             // 角色權限
             if ($request->has('roles')) {
@@ -162,7 +166,6 @@ class UsersController extends Controller implements HasMiddleware
 
             // 地區權限
             $currentAreas = $user->areas()->pluck('area_no')->sort()->values()->toArray();
-            // ddd($request->input('area_no'));
             $newAreas = collect($request->areas)->sort()->values()->toArray();
             if ($currentAreas !== $newAreas) {
                 $user->areas()->delete();
@@ -170,6 +173,7 @@ class UsersController extends Controller implements HasMiddleware
                     $user->areas()->create(['area_no' => $area_no]);
                 }
             }
+            $user->name = $request->input('name');
             $user->area_no = $request->filled('area_no') ? $request->input('area_no') : null;
             $user->leader_id = $request->has('leader_id') ? $request->input('leader_id') : null;
             $user->is_sales = $request->has('is_sales') ? 1 : 0;
@@ -177,14 +181,33 @@ class UsersController extends Controller implements HasMiddleware
             $user->is_surveyor = $request->has('is_surveyor') ? 1 : 0;
             $user->is_maintenance = $request->has('is_maintenance') ? 1 : 0;
 
-            
             if ($request->filled('password')) {
                 $user->password = bcrypt($request->password);
             }
+            
+            $name = $request->input('name');
+            $email = $request->input('email');
+            $dept_id = $request->input('dept_id');
+            $post_id = $request->input('post_id');
+            $induction_date = $request->input('induction_date');
+            $birthday = $request->input('birthday');
+            $sex = $request->input('sex');
+            $phone = $request->input('phone');
+            $married_status = $request->input('married_status');
             $dimission_date = $request->filled('dimission_date') ? $request->input('dimission_date') : null;
-            if($dimission_date){
-                T8Person::where('person_id', $id)->update(['dimission_date' => $dimission_date]);
-            }
+            T8Person::where('person_id', $id)
+            ->update([
+                'person_name' => $name,
+                'dept_id' => $dept_id,
+                'post_id' => $post_id,
+                'induction_date' => $induction_date,
+                'birthday' => $birthday,
+                'sex' => $sex,
+                'phone' => $phone,
+                'email' => $email,
+                'married_status' => $married_status,
+                'dimission_date' => $dimission_date
+                ]);
             // 設定最後更新人
             $user->updated_by = Auth::user()->id;
             $user->save();
@@ -251,23 +274,17 @@ class UsersController extends Controller implements HasMiddleware
         return redirect('/dashboard');
     }
 
-    // public function createUser()
-    // {
-    //     $data = $this->getFormData();
-    //     ddd($data);
-    //     $data['isEdit'] = true;
-    //     // $user = new User;
-    //     // $data['user'] = $user;
-    //     // $data['userRoles'] = $user->getRoleNames()->toArray();
-    //     // $data['userAreas'] = DB::table('users_area')->where('account_id', $id)->pluck('area_no')->toArray();
-
-    // }
-
     public function storeUser(Request $request)
     {
         $request = $request->all();
         $password = $request['password'] ?? preg_replace('/[.\-]/', '', explode('@', $request['email'])[0] ?? '');
-
+        $is_it = User::where('account_id', $request['account_id'])->first();
+        if($is_it){
+            return response()->json([
+                'success' => false,
+                'message' => '新增失敗： '. $request['account_id'] .' 帳號已存在',
+            ], 400);
+        }
         DB::beginTransaction();
         try {
             $user = User::create([
@@ -289,6 +306,7 @@ class UsersController extends Controller implements HasMiddleware
                 'person_name' => $request['name'],
                 'dept_id' => $request['dept_id'],
                 'post_id' => $request['post_id'],
+                'sex' => $request['sex'],
                 'induction_date' => $request['induction_date'],
                 'birthday' => $request['birthday'],
                 'married_status' => $request['married_status'],
@@ -310,5 +328,13 @@ class UsersController extends Controller implements HasMiddleware
                 'message' => '新增失敗：' . $e->getMessage(),
             ], 500);
         }
+    }
+
+    public function destroy($id)
+    {
+        T8Person::where('person_id', $id)->firstOrFail()->delete();
+        User::where('account_id', $id)->firstOrFail()->delete();
+        
+        return response()->json(['success' => true]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /* 
  * //只抓未離職（預設）
@@ -16,11 +17,11 @@ use Illuminate\Database\Eloquent\Builder;
 
 class T8Person extends Model
 {
+    use SoftDeletes;
     protected $table = 't8_person';
     protected $primaryKey = 'person_id';
     public $incrementing = false;
     protected $keyType = 'string';
-
     protected $fillable = [
         'person_id',
         'person_name',

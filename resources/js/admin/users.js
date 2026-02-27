@@ -208,7 +208,7 @@ window.app = function () {
                 { title: "最後更新人", field: "updated_by", width: "90" },
                 { title: "更新時間", field: "updated_at", width: "130" },
                 {
-                    title: "操作", width: "110", headerSort: false,
+                    title: "操作", width: "150", headerSort: false,
                     formatter: function (cell) {
                         const rowData = cell.getRow().getData();
                         if (admin) {
@@ -217,7 +217,7 @@ window.app = function () {
                                     <!--<button class="btnZ-neutral" @click="permission('${rowData.account_id}')">特定權限</button>-->
                                     <button class="btnZ-primary" @click="editModal('${rowData.account_id}')">編輯</button>
                                     <button class="btnZ-warning" @click="impersonate('${rowData.account_id}')">模擬</button>
-                                    <!--<button class="btnZ-accent">寄送新人</button>-->
+                                    <button class="btnZ-error" @click="deleteData('${rowData.account_id}')">刪除</button>
                                 </div>
                             `;
                         } else {
@@ -233,7 +233,9 @@ window.app = function () {
         },
         //編輯
         editModal(id) {
-            GlobalModal.load(`/admin/users/${id}/edit`);
+            GlobalModal.load(`/admin/users/${id}/edit`,{
+                width: '800px'
+            });
         },
         //模擬
         impersonate(id) {
@@ -265,7 +267,42 @@ window.app = function () {
             GlobalModal.load(`/admin/users/create/0`, {
                 width: 'auto'
             });
-        }
+        },
+        deleteData(id) {
+            this.deleteConfirm(`/admin/users/${id}`, {
+                title: '確定要刪除嗎？',
+                text: '刪除後無法復原！'
+            });
+        },
+        // deleteData(id) {
+        //     Swal.fire({
+        //         icon: 'warning',
+        //         title: '確認刪除',
+        //         text: `確定要刪除帳號 ${id} 嗎?`,
+        //         showCancelButton: true,
+        //         confirmButtonText: '確定刪除',
+        //         cancelButtonText: '取消',
+        //         confirmButtonColor: '#d33',
+        //     }).then((result) => {
+        //         if (!result.isConfirmed) return;  // 按取消就停止
+
+        //         fetch(`/admin/users/${id}`, {
+        //             method: 'DELETE',
+        //             headers: {
+        //                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        //                 'Content-Type': 'application/json'
+        //             }
+        //         })
+        //         .then(response => {
+        //             if (response.success == true) {
+        //                 this.table.replaceData();
+        //             } else {
+        //                 console.error('刪除失敗');
+        //             }
+        //         })
+        //         .catch(error => console.error('錯誤:', error));
+        //     });
+        // }
     }
 }
 
