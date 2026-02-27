@@ -25,6 +25,7 @@ window.app = function () {
         },
         //設置欄位
         setColumns() {
+            const admin = window.auth.roles.includes('超級管理員');
             return [
                 { title: "工號", field: "account_id", width: "60", headerFilter: "input" },
                 { title: "姓名", field: "person_name", width: "70", headerFilter: "input" },
@@ -84,14 +85,6 @@ window.app = function () {
                             return `<span class="red" title="已離職">${leader.name} ${badge}</span>`;
                         }
                         return `${leader.name} ${badge}`;
-
-                        /* const rowData = cell.getRow().getData();
-                        const val = cell.getValue();
-                        if (rowData.leader_dimission_date) {
-                            return `<span class="red" title="已離職">${val}</span>`;
-                        } else {
-                            return val;
-                        } */
                     }
                 },
                 {
@@ -218,7 +211,7 @@ window.app = function () {
                     title: "操作", width: "110", headerSort: false,
                     formatter: function (cell) {
                         const rowData = cell.getRow().getData();
-                        if (rowData.is_create == 1) {
+                        if (admin) {
                             return `
                                 <div class="btnZ-group">
                                     <!--<button class="btnZ-neutral" @click="permission('${rowData.account_id}')">特定權限</button>-->

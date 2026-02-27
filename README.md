@@ -1,5 +1,18 @@
 # web_user_demo
 
+## 專案介紹
+
+此為 Demo 展示系統，包含帳號管理、角色權限、選單管理等功能。
+
+- 使用 `admin` 登入後可至 **行政管理 → 帳號管理** 建立用戶
+- **超級管理員** 為系統最高權限，預設帳號為 `admin`
+- 只有超級管理員可新增與編輯帳號
+- 只有超級管理員可模擬其他員工帳號
+- 新增員工後需先設定角色，否則權限為 0（看不到任何選單）
+- 設定角色後，回到帳號管理頁面點擊該角色，即可設定該角色可看到的選單與可執行的動作
+
+---
+
 ## 環境需求
 
 - Docker
@@ -51,7 +64,7 @@ sail artisan key:generate
 sail artisan app:demo-setup
 ```
 
-這個指令會自動執行：
+此指令會自動執行：
 
 - 資料庫 migration
 - 同步選單、部門、職位、角色、權限
@@ -78,4 +91,20 @@ sail down
 
 # 重新初始化資料庫
 sail artisan app:demo-setup
+```
+
+---
+
+## Web Route
+
+```text
+GET  admin/users                    -> 帳號管理列表
+GET  admin/users/create/0           -> 新增帳號頁面
+POST admin/users/create/0           -> 新增帳號
+
+GET  admin/users/{id}/edit          -> 編輯帳號頁面
+POST admin/users/{id}/edit          -> 更新帳號
+
+GET  admin/roles/{id}/permissions   -> 角色權限設定頁面
+POST admin/roles/{id}/permissions   -> 更新角色權限
 ```

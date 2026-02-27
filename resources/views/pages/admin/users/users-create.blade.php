@@ -26,23 +26,23 @@
         <fieldset class="fieldset">
             <div class="grid grid-cols-3 gap-2">
                 <div>
-                    <label class="label">帳號(工號)</label>
+                    <label class="label">帳號(工號)<sapn class='text-red-500'>*</sapn></label>
                     <input type="text" name="account_id" class="input w-full" placeholder="請輸入工號"
                         value="{{ $data?->person_id ?? '' }}" required />
                 </div>
                 <div>
-                    <label class="label">姓名</label>
+                    <label class="label">姓名<sapn class='text-red-500'>*</sapn></label>
                     <input type="text" name="name" class="input w-full" placeholder="請輸入姓名"
                         value="{{ $data?->person_name ?? '' }}" required />
                 </div>
                 <div>
-                    <label class="label">信箱</label>
+                    <label class="label">信箱<sapn class='text-red-500'>*</sapn></label>
                     <input type="text" name="email" class="input w-full" placeholder="請輸入信箱"
                         value="{{ $data?->email ?? '' }}" required />
                 </div>
                 <div>
-                    <label class="label">部門</label>
-                    <select name="dept_id" class="tomselect">
+                    <label class="label">部門<sapn class='text-red-500'>*</sapn></label>
+                    <select name="dept_id" class="tomselect" required>
                         <option value=""></option>
                         @foreach ($depart as $dept_id => $dept_name)
                             <option value="{{ $dept_id }}">
@@ -52,8 +52,8 @@
                     </select>
                 </div>
                 <div>
-                    <label class="label">職稱</label>
-                    <select name="post_id" class="tomselect">
+                    <label class="label">職稱<sapn class='text-red-500'>*</sapn></label>
+                    <select name="post_id" class="tomselect" required>
                         <option value=""></option>
                         @foreach ($post as $post_id => $post_name)
                             <option value="{{ $post_id }}">
@@ -63,12 +63,12 @@
                     </select>
                 </div>
                 <div>
-                    <label class="label">電話</label>
-                    <input type="text" name="phone" class="input w-full" placeholder="請輸入電話" />
+                    <label class="label">電話<sapn class='text-red-500'>*</sapn></label>
+                    <input type="text" name="phone" class="input w-full" placeholder="請輸入電話" required />
                 </div>
                 <div>
-                    <label class="label">到職日期</label>
-                    <input type="date" name="induction_date" class="input w-full" />
+                    <label class="label">到職日期<sapn class='text-red-500'>*</sapn></label>
+                    <input type="date" name="induction_date" class="input w-full" required />
                 </div>
                 <div>
                     <label class="label">出生日期</label>

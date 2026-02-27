@@ -143,7 +143,7 @@ class UsersController extends Controller implements HasMiddleware
         $data['updated_by'] = $data['data']->updated_by ?? '';
         $data['updated_at'] = $data['data']->updated_at ?? '';
 
-        ddd($data['data']);
+        // ddd($data['data']);
         return view('pages.admin.users.users-edit', $data);
     }
 
